@@ -1,0 +1,281 @@
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-latin-v1.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --color-black: #050505;
+  --color-white: #ffffff;
+  --color-grey: #a3a3a3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-black);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-grey);
+  color: var(--color-black);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* Page. Wide screens first: the rings in the middle, half the headline on each side. */
+
+.page {
+  --unit: min(1vw, 1.78vh); /* the rings fit both the width and the height of the screen */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4.2vw, 6rem) clamp(1.25rem, 5.4vw, 8.25rem);
+  overflow: hidden;
+  background: var(--color-black);
+  color: var(--color-white);
+  font: 400 1rem/1.5 'Manrope', system-ui, sans-serif;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top,
+.middle,
+.bottom {
+  position: relative;
+}
+
+.top,
+.bottom {
+  display: flex;
+  flex: none;
+  gap: 0.5rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: block;
+  width: clamp(9.25rem, 12vw, 16.25rem);
+  height: auto;
+}
+
+.tagline,
+.summary {
+  font-size: clamp(1rem, 1.15vw, 1.5625rem);
+}
+
+.middle {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) calc(50 * var(--unit)) minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(0.5rem, 1vw, 1.5rem) 0;
+}
+
+.rings {
+  position: relative;
+  grid-area: 1 / 2;
+  aspect-ratio: 1.42;
+}
+
+.rings canvas {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(7 * var(--unit));
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.is-live .title {
+  opacity: 0;
+}
+
+.headline {
+  display: contents;
+  font-size: clamp(1.375rem, calc(2.55 * var(--unit)), 3.75rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+
+.half {
+  grid-area: 1 / 3;
+}
+
+.left {
+  grid-column: 1;
+  justify-self: end;
+  text-align: right;
+}
+
+.line {
+  display: block;
+}
+
+.bottom {
+  align-items: flex-end;
+}
+
+.summary {
+  max-width: 31em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.end {
+  display: flex;
+  flex: none;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.copyright {
+  color: var(--color-grey);
+  font-size: clamp(0.875rem, 0.98vw, 1.3125rem);
+}
+
+.motion {
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  place-items: center;
+  border: 1.5px solid var(--color-white);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.motion:hover {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.motion.is-hidden {
+  visibility: hidden;
+}
+
+.motion svg {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Tablets, phones and upright screens: the headline goes under the rings. */
+
+@media (max-width: 56.24em), (max-aspect-ratio: 1/1) {
+  .middle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: clamp(0.25rem, 1.5vw, 1.25rem);
+    align-content: center;
+    justify-items: center;
+    padding: 1.25rem 0 2rem;
+  }
+
+  .rings {
+    grid-area: 1 / 1 / 2 / 3;
+    width: 88vw;
+  }
+
+  .title {
+    font-size: 13vw;
+  }
+
+  .headline {
+    display: block;
+    grid-area: 2 / 1 / 3 / 3;
+    font-size: clamp(1.5rem, 4.6vw, 3.5rem);
+    text-align: center;
+  }
+
+  .half,
+  .left {
+    display: block;
+    text-align: center;
+  }
+
+  .line {
+    display: inline;
+  }
+}
+
+/* Phones */
+
+@media (max-width: 37.49em) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rings {
+    width: 101vw;
+  }
+
+  .headline {
+    font-size: clamp(1.4375rem, 7vw, 2.5rem);
+  }
+
+  .bottom {
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .end {
+    justify-content: space-between;
+  }
+}
+
+/* High-contrast themes choose their own colours, so they get the plain title. */
+
+@media (forced-colors: active) {
+  .sky,
+  .rings canvas,
+  .motion {
+    display: none;
+  }
+
+  .is-live .title {
+    opacity: 1;
+  }
+}

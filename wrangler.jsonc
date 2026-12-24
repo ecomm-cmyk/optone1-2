@@ -1,0 +1,10 @@
+{
+  // Static site only: Cloudflare serves the files that `npm run build` writes to dist.
+  // Without this file, `wrangler deploy` tries to set the project up itself and the build fails.
+  "name": "optone1-2",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

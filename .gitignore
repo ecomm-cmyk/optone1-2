@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.ssr/
+*.log
+.DS_Store
+.env*
+
+# Internal files, kept out of the repository
+documentation/
+XX/
+.wrangler/

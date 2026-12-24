@@ -1,0 +1,36 @@
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+  background: #050505;
+  color: #ffffff;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+
+main {
+  padding: 1.5rem;
+}
+
+p {
+  font-weight: 700;
+}
+
+h1 {
+  margin: 1.5rem 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+a {
+  display: inline-block;
+  padding: 0.75rem 0;
+  color: inherit;
+  font-weight: 600;
+}
+
+a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
